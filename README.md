@@ -45,3 +45,13 @@ La imagen compila la página con Node 20 y la sirve con Nginx (≈75 MB). Sirve 
 5. Dominio propio (opcional): en **Settings → Domains** agrega `digixgroup.com` y configura los DNS que indica Vercel en tu proveedor de dominio.
 
 Como el sitio es estático (`output: "export"`), también se puede subir la carpeta `out/` a Netlify, Cloudflare Pages o cualquier hosting.
+
+## Dominio propio (GitHub Pages)
+
+1. Compra el dominio (Namecheap, Cloudflare, Porkbun…).
+2. En el DNS del proveedor crea:
+   - `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` `www` → `cupillepe.github.io`
+3. En el repositorio: *Settings → Secrets and variables → Actions → Variables* crea `CUSTOM_DOMAIN` con el dominio (ej. `www.digix.group`).
+4. En *Settings → Pages → Custom domain* escribe el mismo dominio y activa *Enforce HTTPS*.
+5. Vuelve a ejecutar el workflow "Publicar en GitHub Pages".
